@@ -27,8 +27,12 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Extract Android project
-        run: unzip -q CarEQTuner_Android_Project.zip
+      - name: Reassemble and verify original project archive
+        run: |
+          cat source-parts/*.txt | base64 --decode > /tmp/CarEQTuner_Android_Project.zip
+          echo "798c5880cfcec1020a0ee0aa2b811c8eaa41bbfa21c9e4477eaafed510d3bbaa  /tmp/CarEQTuner_Android_Project.zip" | sha256sum --check
+          unzip -t /tmp/CarEQTuner_Android_Project.zip
+          unzip -q /tmp/CarEQTuner_Android_Project.zip
 
       - name: Build debug APK
         working-directory: CarEQTuner_Android
